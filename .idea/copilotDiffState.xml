@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/README.md">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/README.md" />
+              <option name="updatedContent" value="# KnowledgeBaseProject&#10;&#10;## Backend (Spring Boot)&#10;&#10;### Запуск локально&#10;&#10;1. Установите Java 17+ и Maven 3.8+&#10;2. (Опционально) Установите и запустите MinIO локально:&#10;   - Скачать: https://min.io/download&#10;   - Запуск (PowerShell):&#10;     ```powershell&#10;     minio server C:\minio-data --console-address :9001&#10;     ```&#10;   - Данные для доступа: `minioadmin` / `minioadmin`&#10;   - Создайте bucket `knowledgebase` через web-интерфейс http://localhost:9001&#10;3. Соберите и запустите backend:&#10;   ```powershell&#10;   mvn spring-boot:run&#10;   ```&#10;4. H2-консоль: http://localhost:8080/h2-console (JDBC URL: `jdbc:h2:mem:knowledgebase`)&#10;&#10;## Frontend (React)&#10;&#10;1. Перейдите в папку frontend (создайте позже)&#10;2. Установите зависимости:&#10;   ```powershell&#10;   npm install&#10;   ```&#10;3. Запустите dev-сервер:&#10;   ```powershell&#10;   npm start&#10;   ```&#10;&#10;---&#10;&#10;- Все параметры для локального запуска backend заданы в `src/main/resources/application.properties`.&#10;- Для теста MinIO можно использовать встроенные значения (`minioadmin` / `minioadmin`).&#10;- Для production рекомендуется использовать PostgreSQL и защищённые ключи.&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/KnowledgeBaseApplication.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/KnowledgeBaseApplication.java" />
+              <option name="updatedContent" value="package org.example.knowledgebase;&#10;&#10;import org.springframework.boot.SpringApplication;&#10;import org.springframework.boot.autoconfigure.SpringBootApplication;&#10;&#10;@SpringBootApplication&#10;public class KnowledgeBaseApplication {&#10;    public static void main(String[] args) {&#10;        SpringApplication.run(KnowledgeBaseApplication.class, args);&#10;    }&#10;}&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/config/DataInitializer.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/config/DataInitializer.java" />
+              <option name="updatedContent" value="package org.example.knowledgebase.config;&#10;&#10;import org.example.knowledgebase.model.Role;&#10;import org.example.knowledgebase.model.User;&#10;import org.example.knowledgebase.repository.UserRepository;&#10;import org.springframework.boot.CommandLineRunner;&#10;import org.springframework.context.annotation.Bean;&#10;import org.springframework.context.annotation.Configuration;&#10;import org.springframework.security.crypto.password.PasswordEncoder;&#10;&#10;import java.util.Set;&#10;&#10;@Configuration&#10;public class DataInitializer {&#10;    @Bean&#10;    public CommandLineRunner initUsers(UserRepository userRepository, PasswordEncoder encoder) {&#10;        return args -&gt; {&#10;            if (userRepository.count() == 0) {&#10;                userRepository.save(new User(&#10;                        &quot;admin&quot;,&#10;                        &quot;admin&quot;,&#10;                        encoder.encode(&quot;admin&quot;),&#10;                        Set.of(Role.ADMIN)&#10;                ));&#10;                userRepository.save(new User(&#10;                        &quot;user&quot;,&#10;                        &quot;user&quot;,&#10;                        encoder.encode(&quot;user&quot;),&#10;                        Set.of(Role.USER)&#10;                ));&#10;            }&#10;        };&#10;    }&#10;}&#10;&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/dto/CreateDocumentResponse.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/dto/CreateDocumentResponse.java" />
+              <option name="updatedContent" value="package org.example.knowledgebase.dto;&#10;&#10;import lombok.AllArgsConstructor;&#10;import lombok.Data;&#10;import lombok.NoArgsConstructor;&#10;&#10;@Data&#10;@NoArgsConstructor&#10;@AllArgsConstructor&#10;public class CreateDocumentResponse {&#10;    private String fileGuid;&#10;    private String fileName;&#10;    private String folderId;&#10;}&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/dto/DeleteResponse.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/dto/DeleteResponse.java" />
+              <option name="updatedContent" value="package org.example.knowledgebase.dto;&#10;&#10;import lombok.AllArgsConstructor;&#10;import lombok.Data;&#10;import lombok.NoArgsConstructor;&#10;&#10;@Data&#10;@NoArgsConstructor&#10;@AllArgsConstructor&#10;public class DeleteResponse {&#10;    private String fileGuid;&#10;    private boolean deleted;&#10;}&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/dto/DocumentResponse.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/dto/DocumentResponse.java" />
+              <option name="updatedContent" value="package org.example.knowledgebase.dto;&#10;&#10;import lombok.AllArgsConstructor;&#10;import lombok.Data;&#10;import lombok.NoArgsConstructor;&#10;&#10;@Data&#10;@NoArgsConstructor&#10;@AllArgsConstructor&#10;public class DocumentResponse {&#10;    private String fileGuid;&#10;    private String fileName;&#10;    private String folderId;&#10;    private String createdAt;&#10;}&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/dto/DocumentsListResponse.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/dto/DocumentsListResponse.java" />
+              <option name="updatedContent" value="package org.example.knowledgebase.dto;&#10;&#10;import lombok.AllArgsConstructor;&#10;import lombok.Data;&#10;import lombok.NoArgsConstructor;&#10;import java.util.List;&#10;&#10;@Data&#10;@NoArgsConstructor&#10;@AllArgsConstructor&#10;public class DocumentsListResponse {&#10;    private List&lt;DocumentResponse&gt; documents;&#10;}&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/dto/ErrorResponse.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/dto/ErrorResponse.java" />
+              <option name="updatedContent" value="package org.example.knowledgebase.dto;&#10;&#10;import lombok.AllArgsConstructor;&#10;import lombok.Data;&#10;import lombok.NoArgsConstructor;&#10;&#10;@Data&#10;@NoArgsConstructor&#10;@AllArgsConstructor&#10;public class ErrorResponse {&#10;    private ErrorBody error;&#10;&#10;    @Data&#10;    @NoArgsConstructor&#10;    @AllArgsConstructor&#10;    public static class ErrorBody {&#10;        private String code;&#10;        private String message;&#10;    }&#10;}&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/dto/FolderResponse.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/dto/FolderResponse.java" />
+              <option name="updatedContent" value="package org.example.knowledgebase.dto;&#10;&#10;import lombok.AllArgsConstructor;&#10;import lombok.Data;&#10;import lombok.NoArgsConstructor;&#10;&#10;@Data&#10;@NoArgsConstructor&#10;@AllArgsConstructor&#10;public class FolderResponse {&#10;    private String id;&#10;    private String name;&#10;    private long documentCount;&#10;}&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/dto/FoldersListResponse.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/dto/FoldersListResponse.java" />
+              <option name="updatedContent" value="package org.example.knowledgebase.dto;&#10;&#10;import lombok.AllArgsConstructor;&#10;import lombok.Data;&#10;import lombok.NoArgsConstructor;&#10;import java.util.List;&#10;&#10;@Data&#10;@NoArgsConstructor&#10;@AllArgsConstructor&#10;public class FoldersListResponse {&#10;    private List&lt;FolderResponse&gt; folders;&#10;}&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/dto/MoveResponse.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/dto/MoveResponse.java" />
+              <option name="updatedContent" value="package org.example.knowledgebase.dto;&#10;&#10;import lombok.AllArgsConstructor;&#10;import lombok.Data;&#10;import lombok.NoArgsConstructor;&#10;&#10;@Data&#10;@NoArgsConstructor&#10;@AllArgsConstructor&#10;public class MoveResponse {&#10;    private String fileGuid;&#10;    private String folderId;&#10;}&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/model/Role.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/model/Role.java" />
+              <option name="updatedContent" value="package org.example.knowledgebase.model;&#10;&#10;public enum Role {&#10;    ADMIN,&#10;    USER&#10;}&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/model/User.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/model/User.java" />
+              <option name="updatedContent" value="package org.example.knowledgebase.model;&#10;&#10;import jakarta.persistence.*;&#10;import lombok.*;&#10;import java.util.Set;&#10;&#10;@Entity&#10;@Table(name = &quot;users&quot;)&#10;@Getter&#10;@Setter&#10;@NoArgsConstructor&#10;public class User {&#10;    @Id&#10;    @Column(name = &quot;user_id&quot;, nullable = false, unique = true)&#10;    private String userId;&#10;&#10;    @Column(name = &quot;username&quot;, nullable = false, unique = true)&#10;    private String username;&#10;&#10;    @Column(name = &quot;password&quot;, nullable = false)&#10;    private String password;&#10;&#10;    @ElementCollection(fetch = FetchType.EAGER)&#10;    @Enumerated(EnumType.STRING)&#10;    @CollectionTable(name = &quot;user_roles&quot;, joinColumns = @JoinColumn(name = &quot;user_id&quot;))&#10;    @Column(name = &quot;role&quot;)&#10;    private Set&lt;Role&gt; roles;&#10;&#10;    public User(String userId, String username, String password, Set&lt;Role&gt; roles) {&#10;        this.userId = userId;&#10;        this.username = username;&#10;        this.password = password;&#10;        this.roles = roles;&#10;    }&#10;&#10;    public String getUsername() {&#10;        return username;&#10;    }&#10;&#10;    public String getPassword() {&#10;        return password;&#10;    }&#10;&#10;    public Set&lt;Role&gt; getRoles() {&#10;        return roles;&#10;    }&#10;}&#10;&#10;&#10;&#10;&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/repository/DocumentRepository.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/repository/DocumentRepository.java" />
+              <option name="updatedContent" value="package org.example.knowledgebase.repository;&#10;&#10;import org.example.knowledgebase.model.Document;&#10;import org.springframework.data.jpa.repository.JpaRepository;&#10;import org.springframework.stereotype.Repository;&#10;&#10;import java.util.List;&#10;import java.util.Optional;&#10;&#10;@Repository&#10;public interface DocumentRepository extends JpaRepository&lt;Document, String&gt; {&#10;    Optional&lt;Document&gt; findByFileGuidAndTimeDeletedIsNull(String fileGuid);&#10;    List&lt;Document&gt; findAllByFolderIdAndTimeDeletedIsNull(String folderId);&#10;    boolean existsByFolderIdAndFileNameAndTimeDeletedIsNull(String folderId, String fileName);&#10;    long countByFolderIdAndTimeDeletedIsNull(String folderId);&#10;}&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/repository/UserRepository.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/repository/UserRepository.java" />
+              <option name="updatedContent" value="package org.example.knowledgebase.repository;&#10;&#10;import org.example.knowledgebase.model.User;&#10;import org.springframework.data.jpa.repository.JpaRepository;&#10;import org.springframework.stereotype.Repository;&#10;&#10;import java.util.Optional;&#10;&#10;@Repository&#10;public interface UserRepository extends JpaRepository&lt;User, String&gt; {&#10;    Optional&lt;User&gt; findByUsername(String username);&#10;}&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/service/CustomUserDetailsService.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/service/CustomUserDetailsService.java" />
+              <option name="updatedContent" value="package org.example.knowledgebase.service;&#10;&#10;import org.example.knowledgebase.model.User;&#10;import org.example.knowledgebase.repository.UserRepository;&#10;import org.springframework.beans.factory.annotation.Autowired;&#10;import org.springframework.security.core.GrantedAuthority;&#10;import org.springframework.security.core.authority.SimpleGrantedAuthority;&#10;import org.springframework.security.core.userdetails.UserDetails;&#10;import org.springframework.security.core.userdetails.UserDetailsService;&#10;import org.springframework.security.core.userdetails.UsernameNotFoundException;&#10;import org.springframework.stereotype.Service;&#10;&#10;import java.util.Set;&#10;import java.util.stream.Collectors;&#10;&#10;@Service&#10;public class CustomUserDetailsService implements UserDetailsService {&#10;    private final UserRepository userRepository;&#10;&#10;    public CustomUserDetailsService(UserRepository userRepository) {&#10;        this.userRepository = userRepository;&#10;    }&#10;&#10;    @Override&#10;    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {&#10;        User user = userRepository.findByUsername(username)&#10;                .orElseThrow(() -&gt; new UsernameNotFoundException(&quot;User not found&quot;));&#10;        Set&lt;GrantedAuthority&gt; authorities = user.getRoles().stream()&#10;                .map(role -&gt; new SimpleGrantedAuthority(&quot;ROLE_&quot; + role.name()))&#10;                .collect(Collectors.toSet());&#10;        return new org.springframework.security.core.userdetails.User(&#10;                user.getUsername(),&#10;                user.getPassword(),&#10;                authorities&#10;        );&#10;    }&#10;}&#10;&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/storage/FileStorageService.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/org/example/knowledgebase/storage/FileStorageService.java" />
+              <option name="updatedContent" value="package org.example.knowledgebase.storage;&#10;&#10;import org.springframework.web.multipart.MultipartFile;&#10;import java.io.InputStream;&#10;&#10;public interface FileStorageService {&#10;    String saveFile(String storageKey, MultipartFile file);&#10;    InputStream getFile(String storageKey);&#10;    void deleteFile(String storageKey);&#10;    boolean fileExists(String storageKey);&#10;}&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

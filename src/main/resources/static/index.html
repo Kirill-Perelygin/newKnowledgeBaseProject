@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>База знаний</title>
+  <link rel="stylesheet" href="/styles.css"/>
+</head>
+<body>
+<header class="header">
+  <h1>База знаний</h1>
+  <div class="auth-panel" id="auth-panel">
+    <label class="sr-only" for="username">Логин</label>
+    <input id="username" type="text" placeholder="Логин" autocomplete="username"/>
+    <label class="sr-only" for="password">Пароль</label>
+    <input id="password" type="password" placeholder="Пароль" autocomplete="current-password"/>
+    <button type="button" id="btn-login">Войти</button>
+    <button type="button" id="btn-logout" class="hidden">Выйти</button>
+    <span id="user-label" class="user-label hidden"></span>
+  </div>
+</header>
+
+<main class="main">
+  <p id="message" class="message hidden" role="alert"></p>
+
+  <section id="workspace" class="hidden">
+    <div class="layout">
+      <aside class="folders-pane">
+        <h2>Папки</h2>
+        <ul id="folder-list" class="folder-list"></ul>
+      </aside>
+      <section class="documents-pane">
+        <div class="toolbar">
+          <h2 id="documents-title">Документы</h2>
+          <div id="admin-toolbar" class="admin-toolbar hidden">
+            <label class="upload-label">
+              <span>Загрузить</span>
+              <input id="file-input" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"/>
+            </label>
+          </div>
+        </div>
+        <ul id="document-list" class="document-list"></ul>
+      </section>
+    </div>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
